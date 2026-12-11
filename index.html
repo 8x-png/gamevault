@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GAMEVAULT">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GAMEVAULT — by M.T.</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2c;--panel2:#17233a;--text:#f4f7ff;--muted:#9eabc3;--accent:#7c5cff;--cyan:#36d9d0;--line:#26344e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1c2450 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}
+header{padding:28px clamp(18px,5vw,70px) 22px;border-bottom:1px solid var(--line);background:#080c16d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1400px;margin:auto}.brand{font-weight:900;font-size:25px;letter-spacing:-1px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
+.hero{max-width:1400px;margin:30px auto 24px;padding:0 clamp(18px,5vw,70px)}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.02;margin:0 0 12px;letter-spacing:-2px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:700px;line-height:1.6;margin:0}
+main{max-width:1400px;margin:auto;padding:0 clamp(18px,5vw,70px) 60px}
+.toolbar{display:grid;grid-template-columns:minmax(200px,1fr) 190px 190px 150px;gap:10px;margin:24px 0 18px}
+input,select{width:100%;padding:13px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--cyan)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:30px;cursor:pointer}.tab.active{background:var(--accent);border-color:var(--accent);color:white}
+.stats{display:flex;gap:20px;color:var(--muted);font-size:13px;margin:0 0 18px}.stats b{color:white}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:linear-gradient(160deg,#17233a,#101827);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-4px);border-color:#7866ff;box-shadow:0 14px 30px #0005}
+.cover{height:210px;position:relative;background:linear-gradient(135deg,#26345c,#131a2b);overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:900;font-size:24px;letter-spacing:-1px;background:linear-gradient(135deg,#25396b,#522d76 55%,#123b48)}
+.status{position:absolute;top:12px;left:12px;background:#090d18dc;border:1px solid #ffffff30;padding:6px 9px;border-radius:20px;font-size:11px;font-weight:700}.cardbody{padding:15px}.card h3{margin:0 0 7px;font-size:17px}.meta{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.price{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.price strong{font-size:17px;color:var(--cyan)}.price small{color:var(--muted);font-size:11px}
+.empty{display:none;text-align:center;padding:50px;color:var(--muted)}.note{color:var(--muted);font-size:12px;line-height:1.6;margin:25px 0 0;border-top:1px solid var(--line);padding-top:18px}.note a{color:var(--cyan)}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(720px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}.close{position:absolute;right:16px;top:14px;background:var(--panel2);color:white;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px}.dialog h2{font-size:28px;margin:4px 40px 8px 0}.dialog p{color:#c0cbe0;line-height:1.7}.detailcover{height:220px;border-radius:13px;overflow:hidden;margin:12px 0}.detailcover img{width:100%;height:100%;object-fit:cover}.detailcover .fallback{height:100%;display:grid;place-items:center;text-align:center;font-size:28px;font-weight:900;background:linear-gradient(135deg,#25396b,#522d76,#123b48)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:155px}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.cardbody{padding:11px}.card h3{font-size:15px}.hero{margin-top:24px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.cover{height:130px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">GAME<span>VAULT</span> 🎮 <small style="font-size:11px;color:#9eabc3;letter-spacing:0">by M.T.</small></div><div class="tag">CATÁLOGO GAMER · 2026–2027</div></div></header>
+<section class="hero"><h1>Encuentra tu próximo <span>juego.</span></h1><p>Explora videojuegos lanzados y próximos lanzamientos. Busca por nombre, filtra por plataforma y revisa su precio de edición estándar.</p></section>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="🔎 Buscar un videojuego...">
+<select id="platform"><option value="">Todas las plataformas</option><option>PS5</option><option>Xbox Series X|S</option><option>PC</option><option>Nintendo Switch</option><option>Switch 2</option></select>
+<select id="status"><option value="">Todos los lanzamientos</option><option value="released">Ya lanzados</option><option value="upcoming">Próximamente</option><option value="tba">Fecha por confirmar</option></select>
+<select id="sort"><option value="name">Ordenar: nombre</option><option value="date">Fecha de salida</option><option value="price">Precio: menor a mayor</option></select>
+</div>
+<div class="tabs"><button class="tab active" data-filter="all">Todos</button><button class="tab" data-filter="upcoming">Próximos</button><button class="tab" data-filter="released">Lanzados</button><button class="tab" data-filter="tba">Sin fecha</button></div>
+<div class="stats"><span><b id="count">0</b> juegos encontrados</span><span>Precios en USD</span></div>
+<div class="grid" id="grid"></div><div class="empty" id="empty">No encontramos juegos con esos filtros. Prueba otra búsqueda.</div>
+<p class="note"><strong style="color:#36d9d0">GAMEVAULT · Creado por M.T. · Versión 1.0</strong><br><br>Aviso: este es un catálogo inicial curado, no una lista mundial exhaustiva. Los precios son MSRP/edición estándar cuando están anunciados; “Por confirmar” significa que el editor no ha publicado un precio verificable. Las fechas y precios pueden cambiar según país, plataforma, impuestos y edición. Para revisar calendarios actualizados: <a href="https://gameschart.com/data/release-calendar/" target="_blank" rel="noopener">GamesChart</a> · <a href="https://www.2ndshift.gg/upcoming-games-release-dates/" target="_blank" rel="noopener">2ndShift</a>.</p>
+</main>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">×</button><div id="detail"></div></div></div>
+<script>
+const games=[
+{n:"Grand Theft Auto VI",d:"2026-11-19",p:"Por confirmar",s:"released",pl:["PS5","Xbox Series X|S"],desc:"La nueva entrega de mundo abierto de Rockstar lleva la acción a Leonida y Vice City. Explora una gran región, conoce a sus protagonistas y vive una historia criminal.",img:""},
+{n:"Warhammer 40,000: Dawn of War IV",d:"2026-12-03",p:"$59.99",s:"released",pl:["PC"],desc:"Estrategia en tiempo real ambientada en el universo Warhammer 40,000. Construye ejércitos y dirige campañas de distintas facciones.",img:""},
+{n:"Rayman Legends Retold",d:"2026-12-03",p:"$39.99",s:"released",pl:["PC","PS5","Xbox Series X|S","Switch 2"],desc:"Una nueva edición de la aventura de plataformas de Rayman, con niveles llenos de ritmo, desafíos y juego cooperativo.",img:""},
+{n:"Dragon Quest Monsters: The Withered World",d:"2026-12-03",p:"$59.99",s:"released",pl:["PC","PS5","Xbox Series X|S","Nintendo Switch","Switch 2"],desc:"Aventura de rol y colección de monstruos dentro del universo Dragon Quest. Forma tu equipo y explora un mundo fantástico.",img:""},
+{n:"Thief: The Dark Project Remastered",d:"2026-12-03",p:"$29.99",s:"released",pl:["PC","PS5","Xbox Series X|S","Nintendo Switch"],desc:"Regresa una aventura de sigilo en la que debes explorar escenarios, evitar ser detectado y resolver objetivos con estrategia.",img:""},
+{n:"Monster Hunter Wilds (Switch 2)",d:"2026-12-04",p:"Por confirmar",s:"released",pl:["Switch 2"],desc:"La versión para Switch 2 de la aventura de cacería de monstruos de Capcom. Prepárate para explorar ecosistemas y enfrentarte a criaturas enormes.",img:""},
+{n:"Professor Layton and the New World of Steam",d:"2026-12-10",p:"$64.99",s:"released",pl:["PC","PS5","Nintendo Switch","Switch 2"],desc:"El profesor Layton regresa con una nueva aventura de misterio, exploración y rompecabezas en una ciudad impulsada por la tecnología de vapor.",img:""},
+{n:"Attack on Titan 3",d:"2026-12-10",p:"$69.99",s:"released",pl:["PC","PS5","Xbox Series X|S","Switch 2"],desc:"Nueva entrega de acción y aventura inspirada en el universo de Attack on Titan.",img:""},
+{n:"Path of Exile 2",d:"2026-12-11",p:"Gratis",s:"released",pl:["PC","PS5","Xbox Series X|S"],desc:"Juego de rol de acción free-to-play con exploración, habilidades y combates en un mundo de fantasía oscura.",img:""},
+{n:"Stranger Than Heaven",d:"2027-01-15",p:"Por confirmar",s:"upcoming",pl:["PS5","Xbox Series X|S","PC"],desc:"Nueva aventura de Ryu Ga Gotoku Studio. La fecha anunciada está prevista para enero de 2027; revisa los canales oficiales por posibles cambios.",img:""},
+{n:"Ananta",d:"2027-01-15",p:"Por confirmar",s:"upcoming",pl:["PS5","PC"],desc:"Aventura de mundo abierto con ambientación urbana y acción. Plataformas y detalles pueden variar según los anuncios oficiales.",img:""},
+{n:"Forza Horizon 6 (PS5)",d:"2027-01-26",p:"Por confirmar",s:"upcoming",pl:["PS5"],desc:"La edición de Forza Horizon 6 prevista para PlayStation 5. Consulta la tienda oficial para confirmar precio y disponibilidad regional.",img:""},
+{n:"Until Dawn 2",d:"2027-01-28",p:"Por confirmar",s:"upcoming",pl:["PS5","PC"],desc:"Nueva entrega de terror narrativo y decisiones. La fecha y los detalles comerciales pueden cambiar.",img:""},
+{n:"Metro 2039",d:"2027-02-04",p:"Por confirmar",s:"upcoming",pl:["PS5","Xbox Series X|S","PC"],desc:"Nueva aventura de la serie Metro, ambientada en su conocido universo postapocalíptico.",img:""},
+{n:"Tomb Raider: Legacy of Atlantis",d:"2027-02-12",p:"Por confirmar",s:"upcoming",pl:["PS5","Xbox Series X|S","PC"],desc:"Una nueva aventura de Lara Croft que amplía la saga Tomb Raider.",img:""},
+{n:"God of War Laufey",d:"2027-05-20",p:"Por confirmar",s:"upcoming",pl:["PS5"],desc:"Proyecto anunciado dentro del universo God of War. La fecha puede estar sujeta a cambios; confirma detalles con PlayStation.",img:""},
+{n:"Persona 4 Revival",d:"2027-02-18",p:"Por confirmar",s:"upcoming",pl:["PS5","Xbox Series X|S","PC"],desc:"Nueva versión de Persona 4, el juego de rol centrado en un grupo de estudiantes que investiga sucesos misteriosos.",img:""},
+{n:"Fable",d:"2027-02-23",p:"Por confirmar",s:"upcoming",pl:["PC","Xbox Series X|S","PS5"],desc:"Reinicio de la saga de fantasía Fable, con exploración, humor y decisiones en un mundo de cuento.",img:""},
+{n:"Kirby and the World Beyond",d:"2027-03-04",p:"Por confirmar",s:"upcoming",pl:["Switch 2"],desc:"Nueva aventura de Kirby anunciada para Nintendo Switch 2. Los detalles de precio y disponibilidad están pendientes de confirmación.",img:""},
+{n:"007 First Light (Switch 2)",d:"2027-03-18",p:"Por confirmar",s:"upcoming",pl:["Switch 2"],desc:"Aventura de James Bond que presenta una historia de origen del agente 007.",img:""},
+{n:"Final Fantasy VII Revelation",d:"2027-04-08",p:"Por confirmar",s:"upcoming",pl:["PS5","Xbox Series X|S","Switch 2","PC"],desc:"Próxima entrega relacionada con el universo de Final Fantasy VII. Revisa los anuncios de Square Enix para información final.",img:""},
+{n:"The Witcher 4",d:"",p:"Por confirmar",s:"tba",pl:["PC","PS5","Xbox Series X|S"],desc:"Próximo RPG de fantasía de CD Projekt. No tiene fecha exacta ni precio oficial confirmados en este catálogo.",img:""},
+{n:"Kingdom Hearts IV",d:"",p:"Por confirmar",s:"tba",pl:["PS5","Xbox Series X|S","PC"],desc:"Siguiente capítulo principal de Kingdom Hearts. La fecha y el precio siguen pendientes de confirmación.",img:""},
+{n:"The Duskbloods",d:"",p:"Por confirmar",s:"tba",pl:["Switch 2"],desc:"Nuevo proyecto de FromSoftware anunciado para Nintendo Switch 2. Consulta los anuncios oficiales para novedades.",img:""},
+{n:"Cyberpunk 2077",d:"2020-12-10",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","PS5","Xbox Series X|S"],desc:"RPG de mundo abierto ambientado en Night City, una metrópolis futurista llena de tecnología, historias y decisiones.",img:"https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg"},
+{n:"Elden Ring",d:"2022-02-25",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","PS5","Xbox Series X|S"],desc:"RPG de acción y fantasía de mundo abierto, con exploración, jefes desafiantes y un enorme mundo por descubrir.",img:"https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg"},
+{n:"Hogwarts Legacy",d:"2023-02-10",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","PS5","Xbox Series X|S","Nintendo Switch"],desc:"Aventura de acción en un mundo mágico inspirado en el universo de Hogwarts. Explora, aprende hechizos y descubre secretos.",img:"https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg"},
+{n:"Red Dead Redemption 2",d:"2019-11-05",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","PS5","Xbox Series X|S"],desc:"Una aventura de mundo abierto ambientada en el Viejo Oeste, con una historia cinematográfica y un amplio mundo por explorar.",img:"https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg"},
+{n:"Forza Horizon 5",d:"2021-11-09",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","Xbox Series X|S"],desc:"Juego de conducción de mundo abierto ambientado en México, con cientos de vehículos y eventos variados.",img:"https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg"},
+{n:"Grand Theft Auto V",d:"2015-04-14",p:"$59.99 (precio de lanzamiento)",s:"released",pl:["PC","PS5","Xbox Series X|S"],desc:"Aventura de mundo abierto con tres protagonistas, misiones, exploración y actividades en Los Santos.",img:"https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),platform=document.getElementById('platform'),status=document.getElementById('status'),sort=document.getElementById('sort');
+const dateFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}):'Fecha por confirmar';
+const label=s=>s==='released'?'Lanzado':s==='upcoming'?'Próximamente':'Sin fecha';
+function render(){
+ let list=games.filter(g=>(g.n.toLowerCase().includes(search.value.toLowerCase())||g.desc.toLowerCase().includes(search.value.toLowerCase()))&&(!platform.value||g.pl.includes(platform.value))&&(!status.value||g.s===status.value));
+ const active=document.querySelector('.tab.active')?.dataset.filter||'all';if(active!=='all')list=list.filter(g=>g.s===active);
+ if(sort.value==='name')list.sort((a,b)=>a.n.localeCompare(b.n));if(sort.value==='date')list.sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999'));if(sort.value==='price')list.sort((a,b)=>priceNum(a.p)-priceNum(b.p));
+ document.getElementById('count').textContent=list.length;document.getElementById('empty').style.display=list.length?'none':'block';
+ grid.innerHTML=list.map(g=>{const idx=games.indexOf(g);return `<article class="card" data-id="${idx}"><div class="cover">${g.img?`<img src="${g.img}" alt="Portada de ${g.n}" loading="lazy" onerror="this.remove()">`:''}<div class="fallback">${g.n}</div><span class="status">${label(g.s)}</span></div><div class="cardbody"><h3>${g.n}</h3><div class="meta">${dateFmt(g.d)} · ${g.pl.join(', ')}</div><div class="price"><strong>${g.p}</strong><small>Edición estándar</small></div></div></article>`}).join('');
+ grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openDetail(games[+c.dataset.id])));
+}
+function priceNum(p){let m=p.match(/[\d.]+/);return m?+m[0]:999999}
+function openDetail(g){document.getElementById('detail').innerHTML=`<div class="detailcover">${g.img?`<img src="${g.img}" alt="Portada de ${g.n}" onerror="this.style.display='none'">`:''}<div class="fallback">${g.n}</div></div><h2>${g.n}</h2><div class="meta">${label(g.s)} · ${dateFmt(g.d)} · ${g.pl.join(' · ')}</div><p>${g.desc}</p><div class="price"><strong>${g.p}</strong><small>Precio estándar indicado</small></div>`;document.getElementById('modal').classList.add('show')}
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('show');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('show')};
+[search,platform,status,sort].forEach(el=>el.addEventListener('input',render));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');status.value='';render()}));
+render();
+</script>
+</body></html>
